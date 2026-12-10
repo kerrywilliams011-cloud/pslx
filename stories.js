@@ -12,7 +12,7 @@ window.PSLX = {
   "status": "PSLX · Puget Sound Live Experience",
   "edition": "Thursday, December 10, 2026",
   "updated": "Dec 10, 2026",
-  "publisher": "",
+  "publisher": "A project of UFamily.org & Krownless Kings · Tacoma, WA",
   "slides": ["stumptown-music-hall-lineup", "tacoma-taip-2027-2028", "yule-melt-apex-everett", "mt-fog-troy-cover", "doug-fir-reopens-feb-2027"],
   "top5": ["stumptown-music-hall-lineup", "tacoma-taip-2027-2028", "yule-melt-apex-everett", "kexp-best-of-2026-countdown", "red-museum-sacramento-at-risk"],
   "ticker": ["yule-melt-apex-everett", "tacoma-taip-2027-2028", "kexp-best-of-2026-countdown", "doug-fir-reopens-feb-2027", "stumptown-music-hall-lineup"],
