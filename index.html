@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d24">
+<title>PSLX · Puget Sound Live Experience</title>
+<meta name="description" content="Live music, independent artists, festivals, venues and creative opportunities across Puget Sound and the Pacific Northwest. Every story names its source.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PSLX · Puget Sound Live Experience">
+<meta property="og:title" content="PSLX · Puget Sound Live Experience">
+<meta property="og:description" content="Live music, independent artists and creative opportunities across Puget Sound and the Pacific Northwest.">
+<link rel="canonical" href="https://kerrywilliams011-cloud.github.io/pslx/">
+<meta property="og:url" content="https://kerrywilliams011-cloud.github.io/pslx/">
+<meta property="og:image" content="https://kerrywilliams011-cloud.github.io/pslx/logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070d24'/%3E%3Crect x='10' y='34' width='7' height='20' fill='%231f7bff'/%3E%3Crect x='21' y='22' width='7' height='32' fill='%232fc6f0'/%3E%3Crect x='32' y='12' width='7' height='42' fill='%23c8e35a'/%3E%3Crect x='43' y='26' width='7' height='28' fill='%23f2bd2c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+<!-- PSLX is built on the same engine as The Cookout Report (Nece, Agent 014), with its own look, sections and stories.
+     stories.js        = today's edition (page 1).
+     editions/list.js  = every day so far, newest first.
+     editions/DATE.js  = a saved copy of that day. index.html?d=2026-12-10 opens that day. -->
+<script src="editions/list.js"></script>
+<script src="stories.js"></script>
+<script>
+window.PSLXdraw = function (ARCH) {
+  ARCH = ARCH || { days: [], at: 0 };
+  var D = window.PSLX || { stories: [] };
+  var days = ARCH.days, dayAt = ARCH.at, past = dayAt > 0;
+  var here = location.pathname.replace(/index\.html$/, '') || '/';
+  if (/^(127\.0\.0\.1|localhost|)$/.test(location.hostname)) here = location.pathname;
+  var dayUrl = function (i) { return i === 0 ? here : here + '?d=' + days[i].date; };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var bars = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
+
+  var pager = function (where) {
+    if (!days.length || (days.length < 2 && where !== 'end')) return '';
+    if (days.length < 2) return '<nav class="pager end" aria-label="Previous days"><span class="pg-t">Past editions</span><b aria-current="page">1</b><span class="pg-note">Every day gets its own page from here on. Earlier days will line up here: 2, 3, 4…</span></nav>';
+    var lo = Math.max(0, dayAt - 3), hi = Math.min(days.length - 1, lo + 6); lo = Math.max(0, hi - 6);
+    var nums = '';
+    for (var i = lo; i <= hi; i++) {
+      nums += i === dayAt ? '<b aria-current="page" title="' + esc(days[i].label) + '">' + (i + 1) + '</b>'
+                          : '<a href="' + esc(dayUrl(i)) + '" title="' + esc(days[i].label) + '">' + (i + 1) + '</a>';
+    }
+    return '<nav class="pager ' + where + '" aria-label="Previous days"><span class="pg-t">' + (where === 'end' ? 'Past editions' : 'Day') + '</span>' +
+           (dayAt > 0 ? '<a href="' + esc(dayUrl(dayAt - 1)) + '">‹ Newer</a>' : '') +
+           (lo > 0 ? '<span class="pg-gap">…</span>' : '') + nums + (hi < days.length - 1 ? '<span class="pg-gap">…</span>' : '') +
+           (dayAt < days.length - 1 ? '<a href="' + esc(dayUrl(dayAt + 1)) + '">Older · ' + esc(days[dayAt + 1].short || days[dayAt + 1].label) + ' ›</a>' : '') + '</nav>';
+  };
+
+  var live = (D.stories || []).filter(function (s) { return !s.removed; });
+  var byId = {}; live.forEach(function (s) { byId[s.id] = s; });
+  var inSec = function (name, size) { return live.filter(function (s) { return s.section === name && (!size || s.size === size); }); };
+
+  // Sections (Nece, Dec 10): built from what the PSLX Facebook page says it is about:
+  // "empowering, and elevating artists in the Puget Sound region" and "accessible platforms, resources, and opportunities for independent creatives".
+  var SECTIONS = [
+    { name: 'Live Tonight', a: 'live', sub: 'Shows and concerts', t: 't1' },
+    { name: 'The Artists', a: 'artists', sub: 'Local creatives', t: 't2' },
+    { name: 'Festivals & Events', a: 'fests', sub: 'Mark the calendar', t: 't4' },
+    { name: 'Venues & Stages', a: 'venues', sub: 'Rooms we play', t: 't5' },
+    { name: 'Creator Opportunities', a: 'opps', sub: 'Grants, calls, resources', t: 't3' },
+    { name: 'Around the Region', a: 'region', sub: 'OR · ID · MT · UT · NorCal', t: 't6' }
+  ];
+  // Regions: Puget Sound first, then the rest of the Northwest. Each story has "state" (WA, OR, ID, MT, UT, NorCal or Beyond).
+  var REGIONS = [['all', 'All'], ['WA', 'Washington'], ['OR', 'Oregon'], ['ID', 'Idaho'], ['MT', 'Montana'], ['UT', 'Utah'], ['NorCal', 'Northern California']];
+
+  var title = function (name) { var p = name.split(' '); return '<em>' + esc(p.shift()) + '</em> ' + esc(p.join(' ')) + bars; };
+  var pill = function (s) { return '<span class="pill ' + (/^Reported/.test(s.label) ? 'o' : '') + '">' + esc(s.label) + '</span>'; };
+  var src = function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.source) + '</a>' + (s.date ? ' · ' + esc(s.date) : ''); };
+  var photo = function (s, cls) {
+    if (!s.img) return '';
+    return '<img class="thumb ' + (cls || '') + '" src="' + esc(s.img) + '" alt="' + esc(s.alt || '') + '" loading="lazy"' + (s.pos ? ' style="object-position:' + esc(s.pos) + '"' : '') + ' onerror="this.style.display=\'none\'">';
+  };
+  var credit = function (s) {
+    if (!s.img || !s.credit) return '';
+    return ' · <span class="ph">Photo: ' + (s.creditUrl ? '<a href="' + esc(s.creditUrl) + '" target="_blank" rel="noopener">' + esc(s.credit) + '</a>' : esc(s.credit)) + '</span>';
+  };
+  var where = function (s) { return s.region ? '<span class="where">📍 ' + esc(s.region) + '</span>' : ''; };
+  var st = function (s) { return ' data-state="' + esc(s.state || '') + '"'; };
+  var card = function (s) {
+    return '<article class="card"' + st(s) + ' id="s-' + esc(s.id) + '">' + photo(s) + where(s) + pill(s) + '<h4>' + esc(s.headline) + '</h4><p>' + esc(s.dek) + '</p><div class="src">Source: ' + src(s) + credit(s) + '</div></article>';
+  };
+  var briefs = function (list) {
+    if (!list.length) return '';
+    return '<div class="briefs">' + list.map(function (s) {
+      return '<div' + st(s) + ' id="s-' + esc(s.id) + '">' + photo(s, 'sm') + where(s) + '<b>' + esc(s.headline) + '</b> ' + esc(s.dek) + ' <span>' + esc(s.label) + ' · ' + src(s) + credit(s) + '</span></div>';
+    }).join('') + '</div>';
+  };
+
+  var h = '';
+  var isPreview = /^(127\.0\.0\.1|localhost|)$/.test(location.hostname);
+  var statusLine = isPreview ? 'PREVIEW · On Kerry\'s Mac, not public' : (D.status || '');
+  h += '<div class="status"><div class="inner"><span>' + esc(statusLine) + '</span><span>Updated ' + esc(D.updated || '') + '</span></div></div>';
+  if (past) {
+    h += '<div class="pastbar"><div class="inner"><span>From the archive · <b>' + esc(D.edition || days[dayAt].label) + '</b></span><a href="' + esc(dayUrl(0)) + '">Back to today →</a></div></div>';
+    document.title = 'PSLX · ' + (D.edition || days[dayAt].label);
+  }
+  var tick = (D.ticker || []).map(function (id) { return byId[id]; }).filter(Boolean);
+  if (tick.length) {
+    h += '<div class="ticker"><div class="inner"><b>' + (past ? 'THAT DAY' : 'ON THE WIRE') + '</b>' + tick.map(function (s) { return '<a href="#s-' + esc(s.id) + '">' + esc(s.short || s.headline) + '</a>'; }).join('<span>♪</span>') + '</div></div>';
+  }
+  h += '<header class="mast"><div class="crop"><img src="logo.jpg" alt="PSLX · Puget Sound Live Experience"></div><p class="tag"><b>Live music, independent artists and creative opportunities</b> across Puget Sound and the Pacific Northwest.</p></header>';
+  h += '<nav class="nav"><div class="inner"><a class="hot" href="#top">● Top stories</a>' + SECTIONS.map(function (s) { return '<a href="#' + s.a + '">' + esc(s.name) + '</a>'; }).join('') + '<a href="about.html">About</a></div></nav>';
+  h += '<div class="dateline" id="top">' + esc(D.edition || '') + '</div>';
+  h += '<div class="regions" role="group" aria-label="Show stories from"><span class="lbl">Show</span>' + REGIONS.map(function (r, i) { return '<button type="button" data-r="' + r[0] + '"' + (i === 0 ? ' class="on"' : '') + '>' + esc(r[1]) + '</button>'; }).join('') + '</div>';
+  h += pager('top');
+
+  h += '<main><div class="inner">';
+  var top5 = (D.top5 || []).map(function (id) { return byId[id]; }).filter(Boolean);
+  var slides = (D.slides || []).map(function (id) { return byId[id]; }).filter(Boolean);
+  h += '<section class="hero"><div>';
+  if (slides.length) {
+    h += '<div class="show" id="show"><div class="show-top"><span class="pill k">Top stories</span><span class="count" id="show-count">1 of ' + slides.length + '</span></div><div class="track" id="show-track">' + slides.map(function (s, i) {
+      var outlet = String(s.source || '').split(',')[0];
+      return '<article class="slide" aria-label="Top story ' + (i + 1) + ' of ' + slides.length + '">' + photo(s, 'big') + where(s) + '<span class="pill r">' + esc(s.section) + '</span> ' + pill(s) +
+             '<h1 class="hd">' + esc(s.headline) + '</h1><p>' + esc(s.dek) + '</p><div class="src">Source: ' + src(s) + credit(s) + '</div>' +
+             '<a class="read" href="' + esc(s.url) + '" target="_blank" rel="noopener">Read the full story at ' + esc(outlet) + ' →</a></article>';
+    }).join('') + '</div>';
+    if (slides.length > 1) {
+      h += '<div class="ctl"><button type="button" id="show-prev" aria-label="Previous story">‹</button><span class="dots" id="show-dots">' + slides.map(function (s, i) {
+        return '<button type="button" data-i="' + i + '" aria-label="Story ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : '') + '></button>';
+      }).join('') + '</span><button type="button" id="show-next" aria-label="Next story">›</button></div>';
+    }
+    h += '</div>';
+  } else {
+    h += '<div class="show"><div class="slide"><span class="pill k">Top stories</span><h1 class="hd">The first PSLX edition is being put together.</h1><p>Stories from across Puget Sound and the Northwest will show here, each with its source.</p></div></div>';
+  }
+  h += '</div><aside class="top5"><h3 class="hd"><em>The</em> setlist' + bars + '</h3><ol>' + (top5.length ? top5.map(function (s) {
+    return '<li><span><a href="#s-' + esc(s.id) + '">' + esc(s.short || s.headline) + '</a><small>' + esc(s.region || s.section) + ' · ' + esc(s.source) + '</small></span></li>';
+  }).join('') : '<li><span>Today\'s five biggest stories will list here.</span></li>') + '</ol></aside></section>';
+
+  h += '<div class="rule"><h2 class="hd"><em>Find your</em> scene' + bars + '</h2><i></i></div><div class="tiles">' + SECTIONS.map(function (s) {
+    return '<a class="tile ' + s.t + '" href="#' + s.a + '">' + esc(s.name) + '<small>' + esc(s.sub) + '</small></a>';
+  }).join('') + '</div>';
+
+  var sectionHtml = function (sec) {
+    var cards = inSec(sec.name, 'card'), br = inSec(sec.name, 'brief');
+    var out = '<div class="rule" id="' + sec.a + '"><h2 class="hd">' + title(sec.name) + '</h2><i></i></div>';
+    if (!cards.length && !br.length) return out + '<p class="empty">More stories coming soon.</p>';
+    if (cards.length) out += '<div class="grid ' + (cards.length === 2 ? 'two' : '') + '">' + cards.map(card).join('') + '</div>';
+    return out + briefs(br);
+  };
+  ['Live Tonight', 'The Artists', 'Festivals & Events', 'Venues & Stages'].forEach(function (n) {
+    h += sectionHtml(SECTIONS.filter(function (s) { return s.name === n; })[0]);
+  });
+  h += '</div>';
+
+  // Creator Opportunities gets its own gold band: it is PSLX's mission in practice.
+  var opp = SECTIONS[4];
+  h += '<section class="opps"><div class="inner">' + sectionHtml(opp).replace('<div class="rule"', '<div class="rule" style="margin-top:20px"') +
+       '<p class="lede">Grants, open calls and resources for independent artists. Always check the deadline and rules on the organizer\'s own page.</p></div></section>';
+  h += '<div class="inner">' + sectionHtml(SECTIONS[5]) + pager('end') + '</div></main>';
+
+  h += '<section class="news"><div class="inner"><div><h2 class="hd"><em>Stay</em> in the mix.</h2><p>The week\'s shows, artists and opportunities in one email.</p></div><span class="soon">Weekly email coming soon</span></div></section>';
+  h += '<footer class="foot"><div class="inner"><div class="logo"><img src="logo.jpg" alt="PSLX logo">Live music, independent artists and creative opportunities across Puget Sound and the Pacific Northwest.' +
+       '<h5 style="margin-top:14px">Follow</h5><a href="https://www.facebook.com/profile.php?id=61586680815667" target="_blank" rel="noopener">Facebook</a></div>' +
+       '<div><h5>Sections</h5>' + SECTIONS.map(function (s) { return '<a href="#' + s.a + '">' + esc(s.name) + '</a>'; }).join('<br>') + '</div>' +
+       '<div><h5>Our word</h5>Every story names its source.<br>Confirmed means they said it.<br>Reported means an outlet did.<br>If we get it wrong, we fix it.</div>' +
+       '<div><h5>About PSLX</h5>' + (D.publisher ? esc(D.publisher) + '<br>' : '') + '<a href="about.html">About us</a> · <a href="privacy.html">Privacy</a></div></div></footer>';
+
+  document.getElementById('app').innerHTML = h;
+
+  // Region chips: show only stories from one state; "All" shows everything.
+  (function () {
+    var btns = document.querySelectorAll('.regions button');
+    var items = document.querySelectorAll('[data-state]');
+    var set = function (r) {
+      for (var i = 0; i < btns.length; i++) btns[i].className = btns[i].getAttribute('data-r') === r ? 'on' : '';
+      for (var j = 0; j < items.length; j++) {
+        var el = items[j];
+        if (el.closest('.slide')) continue;
+        el.classList.toggle('hide', r !== 'all' && el.getAttribute('data-state') !== r);
+      }
+    };
+    for (var b = 0; b < btns.length; b++) btns[b].onclick = function () { set(this.getAttribute('data-r')); };
+    var m = /[?&]r=([A-Za-z]+)/.exec(location.search);
+    if (m) set(m[1]);
+  })();
+
+  // Slideshow: arrows, dots, swipe; moves every 5 seconds until the reader touches it.
+  (function () {
+    var track = document.getElementById('show-track');
+    if (!track || track.children.length < 2) return;
+    var n = track.children.length, at = 0, timer = null;
+    var dots = document.getElementById('show-dots').children, count = document.getElementById('show-count');
+    var go = function (i) {
+      at = (i + n) % n;
+      track.style.transform = 'translateX(' + (-100 * at) + '%)';
+      for (var d = 0; d < dots.length; d++) dots[d].className = d === at ? 'on' : '';
+      count.textContent = (at + 1) + ' of ' + n;
+    };
+    var stop = function () { if (timer) { clearInterval(timer); timer = null; } };
+    document.getElementById('show-prev').onclick = function () { stop(); go(at - 1); };
+    document.getElementById('show-next').onclick = function () { stop(); go(at + 1); };
+    for (var d = 0; d < dots.length; d++) dots[d].onclick = function () { stop(); go(+this.getAttribute('data-i')); };
+    var x0 = null, y0 = null;
+    track.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    track.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { stop(); go(at + (dx < 0 ? 1 : -1)); }
+    }, { passive: true });
+    var m = /[?&]slide=(\d+)/.exec(location.search);
+    if (m) { track.style.transition = 'none'; go(Math.min(n, Math.max(1, +m[1])) - 1); return; }
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm) timer = setInterval(function () { if (!document.hidden) go(at + 1); }, 5000);
+  })();
+  if (location.hash.length > 1) {
+    var target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }
+};
+(function () {
+  var days = (window.PSLX_EDITIONS || []).filter(function (d) { return d && /^\d{4}-\d{2}-\d{2}$/.test(d.date); });
+  var m = /[?&]d=(\d{4}-\d{2}-\d{2})/.exec(location.search), at = 0;
+  if (m) days.forEach(function (d, i) { if (d.date === m[1]) at = i; });
+  if (at === 0) return window.PSLXdraw({ days: days, at: 0 });
+  var today = window.PSLX, s = document.createElement('script');
+  s.src = 'editions/' + days[at].date + '.js';
+  s.onload = function () { window.PSLXdraw({ days: days, at: at }); };
+  s.onerror = function () { window.PSLX = today; window.PSLXdraw({ days: days, at: 0 }); };
+  document.body.appendChild(s);
+})();
+</script>
+<noscript>PSLX needs JavaScript turned on to show today's stories.</noscript>
+</body>
+</html>
