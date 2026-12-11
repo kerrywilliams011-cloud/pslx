@@ -1,0 +1,32 @@
+// PSLX Shows: the monthly PSLX shows, shown at the very top of the homepage (Kerry, 2026-12-10).
+// Kept by Nece (Agent 014). One line per show, oldest first.
+//   month     : "YYYY-MM"
+//   label     : what the card says until Kerry gives the show's real name
+//   title     : the show's name, from Kerry ("" = not given yet; the card shows the label)
+//   youtubeId : the 11-character id from the YouTube link (youtube.com/watch?v=THIS_PART). "" = "Coming soon to YouTube"
+//   desc      : one or two lines about the show, from Kerry ("" = none yet)
+// channel: the PSLX YouTube channel link once Kerry has built it ("" = "Channel coming soon").
+// live: the PSLX Live player at the very top of the homepage (Kerry, 2026-12-10).
+//   channelId : the channel's ID, starts with UC (from youtube.com/channel/UC...). "" until the channel exists.
+//   on        : true while PSLX is streaming live, false when not. The site can't tell by itself (no API key),
+//               so whoever starts the stream flips this to true, and back to false after. One-line change.
+//   title     : what the live player says ("" = "PSLX Live").
+//   note      : the next live show, from Kerry only, e.g. "Friday, Jan. 9 · 7 p.m." ("" = no line).
+// No invented titles, guests or descriptions: only what Kerry gives us.
+window.PSLX_SHOWS = {
+  "channel": "",
+  "live": { "channelId": "", "on": false, "title": "", "note": "" },
+  "shows": [
+    { "month": "2026-01", "label": "Episode · January 2026",   "title": "", "youtubeId": "", "desc": "" },
+    { "month": "2026-02", "label": "Episode · February 2026",  "title": "", "youtubeId": "", "desc": "" },
+    { "month": "2026-03", "label": "Episode · March 2026",     "title": "", "youtubeId": "", "desc": "" },
+    { "month": "2026-04", "label": "Episode · April 2026",     "title": "", "youtubeId": "", "desc": "" },
+    { "month": "2026-05", "label": "Episode · May 2026",       "title": "", "youtubeId": "", "desc": "" },
+    { "month": "2026-06", "label": "Episode · June 2026",      "title": "", "youtubeId": "", "desc": "" },
+    { "month": "2026-07", "label": "Episode · July 2026",      "title": "", "youtubeId": "", "desc": "" },
+    { "month": "2026-08", "label": "Episode · August 2026",    "title": "", "youtubeId": "", "desc": "" },
+    { "month": "2026-09", "label": "Episode · September 2026", "title": "", "youtubeId": "", "desc": "" },
+    { "month": "2026-10", "label": "Episode · October 2026",   "title": "", "youtubeId": "", "desc": "" },
+    { "month": "2026-11", "label": "Episode · November 2026",  "title": "", "youtubeId": "", "desc": "" }
+  ]
+};

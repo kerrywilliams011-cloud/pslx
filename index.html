@@ -22,13 +22,18 @@
 <!-- PSLX is built on the same engine as The Cookout Report (Nece, Agent 014), with its own look, sections and stories.
      stories.js        = today's edition (page 1).
      editions/list.js  = every day so far, newest first.
-     editions/DATE.js  = a saved copy of that day. index.html?d=2026-12-10 opens that day. -->
+     editions/DATE.js  = a saved copy of that day. index.html?d=2026-12-10 opens that day.
+     shows.js          = the monthly PSLX shows (the Shows section at the very top). -->
 <script src="editions/list.js"></script>
+<script src="shows.js"></script>
 <script src="stories.js"></script>
 <script>
 window.PSLXdraw = function (ARCH) {
   ARCH = ARCH || { days: [], at: 0 };
   var D = window.PSLX || { stories: [] };
+  // PSLX Live switch (shows.js > live): on only when live.on is true and a UC... channel ID is set.
+  var LV = (window.PSLX_SHOWS || {}).live || {};
+  var liveOn = LV.on === true && /^UC[A-Za-z0-9_-]{22}$/.test(LV.channelId || '');
   var days = ARCH.days, dayAt = ARCH.at, past = dayAt > 0;
   var here = location.pathname.replace(/index\.html$/, '') || '/';
   if (/^(127\.0\.0\.1|localhost|)$/.test(location.hostname)) here = location.pathname;
@@ -104,7 +109,40 @@ window.PSLXdraw = function (ARCH) {
     h += '<div class="ticker"><div class="inner"><b>' + (past ? 'THAT DAY' : 'ON THE WIRE') + '</b>' + tick.map(function (s) { return '<a href="#s-' + esc(s.id) + '">' + esc(s.short || s.headline) + '</a>'; }).join('<span>♪</span>') + '</div></div>';
   }
   h += '<header class="mast"><div class="crop"><img src="logo.jpg" alt="PSLX · Puget Sound Live Experience"></div><p class="tag"><b>Live music, independent artists and creative opportunities</b> across Puget Sound and the Pacific Northwest.</p></header>';
-  h += '<nav class="nav"><div class="inner"><a class="hot" href="#top">● Top stories</a>' + SECTIONS.map(function (s) { return '<a href="#' + s.a + '">' + esc(s.name) + '</a>'; }).join('') + '<a href="about.html">About</a></div></nav>';
+  h += '<nav class="nav"><div class="inner">' + (liveOn ? '<a class="hot" href="#live-now">● Live now</a>' : '') + '<a' + (liveOn ? '' : ' class="hot"') + ' href="#shows">▶ Shows</a><a href="#top">Top stories</a>' + SECTIONS.map(function (s) { return '<a href="#' + s.a + '">' + esc(s.name) + '</a>'; }).join('') + '<a href="about.html">About</a></div></nav>';
+
+  // Shows (Kerry, Dec 10): the monthly PSLX shows come first, before the stories. Data: shows.js.
+  // A show with a youtubeId plays here (youtube-nocookie, loads only when pressed); without one it says "Coming soon to YouTube".
+  var SH = window.PSLX_SHOWS || { shows: [] };
+  var shows = (SH.shows || []).filter(function (x) { return x && x.month; });
+  var ytOk = function (id) { return /^[A-Za-z0-9_-]{11}$/.test(id || ''); };
+  var monthName = function (m) { var p = m.split('-'); return ['January','February','March','April','May','June','July','August','September','October','November','December'][+p[1] - 1] + ' ' + p[0]; };
+  var showName = function (x) { return x.title || x.label || ('Episode · ' + monthName(x.month)); };
+  if (liveOn) {
+    h += '<section class="live" id="live-now"><div class="inner"><div class="live-head"><span class="live-dot">● LIVE NOW</span><h2 class="hd">' + esc(LV.title || 'PSLX Live') + '</h2></div>' +
+         '<div class="tv-screen live-screen"><iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel=' + esc(LV.channelId) + '&autoplay=1&mute=1" referrerpolicy="strict-origin-when-cross-origin" title="' + esc(LV.title || 'PSLX Live') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>' +
+         (SH.channel ? '<p class="live-sub"><a href="' + esc(SH.channel) + '" target="_blank" rel="noopener">Watch on YouTube</a> · chat and replays on the PSLX channel</p>' : '') + '</div></section>';
+  }
+  if (shows.length) {
+    var ready = shows.filter(function (x) { return ytOk(x.youtubeId); });
+    var lead = ready.length ? ready[ready.length - 1] : null;
+    var chan = SH.channel ? '<a class="yt-btn" href="' + esc(SH.channel) + '" target="_blank" rel="noopener">▶ Watch on YouTube</a><a class="yt-btn sub" href="' + esc(SH.channel) + (SH.channel.indexOf('?') < 0 ? '?sub_confirmation=1' : '') + '" target="_blank" rel="noopener">Subscribe</a>'
+                          : '<span class="yt-soon">YouTube channel coming soon</span>';
+    var player = function (x) {
+      return '<button type="button" class="tv-play" data-yt="' + esc(x.youtubeId) + '" aria-label="Play ' + esc(showName(x)) + '"><img src="https://i.ytimg.com/vi/' + esc(x.youtubeId) + '/hqdefault.jpg" alt="" loading="lazy"><span class="tv-btn" aria-hidden="true">▶</span></button>';
+    };
+    h += '<section class="tv" id="shows"><div class="inner">';
+    h += '<div class="tv-head"><div><span class="pill k">The PSLX Shows</span><h2 class="hd"><em>Watch</em> the shows' + bars + '</h2><p>A live PSLX show every month since January 2026.</p>' + (!liveOn && LV.note ? '<p class="live-next"><span class="live-dot off">●</span> Next live show: <b>' + esc(LV.note) + '</b></p>' : '') + '</div><div class="tv-links">' + chan + '</div></div>';
+    h += '<div class="tv-main" id="tv-main">' + (lead
+      ? '<div class="tv-screen">' + player(lead) + '</div><div class="tv-info"><span class="tv-month">' + esc(monthName(lead.month)) + '</span><h3 class="hd">' + esc(showName(lead)) + '</h3>' + (lead.desc ? '<p>' + esc(lead.desc) + '</p>' : '') + '</div>'
+      : '<div class="tv-screen tv-wait"><div><span class="tv-btn" aria-hidden="true">▶</span><b>' + shows.length + ' shows</b> · ' + esc(monthName(shows[0].month)) + ' to ' + esc(monthName(shows[shows.length - 1].month)) + '<small>Coming soon to YouTube</small></div></div>') + '</div>';
+    h += '<div class="tv-row" role="list">' + shows.map(function (x, i) {
+      var on = ytOk(x.youtubeId);
+      return '<button type="button" role="listitem" class="tv-card' + (on ? '' : ' off') + '"' + (on ? ' data-i="' + i + '"' : ' disabled') + '>' +
+             (on ? '<img src="https://i.ytimg.com/vi/' + esc(x.youtubeId) + '/mqdefault.jpg" alt="" loading="lazy">' : '<span class="tv-mo">' + esc(monthName(x.month).split(' ')[0].slice(0, 3)) + '<small>' + esc(x.month.slice(0, 4)) + '</small></span>') +
+             '<span class="tv-t">' + esc(showName(x)) + '</span><span class="tv-s">' + (on ? '▶ Play' : 'Coming soon to YouTube') + '</span></button>';
+    }).join('') + '</div></div></section>';
+  }
   h += '<div class="dateline" id="top">' + esc(D.edition || '') + '</div>';
   h += '<div class="regions" role="group" aria-label="Show stories from"><span class="lbl">Show</span>' + REGIONS.map(function (r, i) { return '<button type="button" data-r="' + r[0] + '"' + (i === 0 ? ' class="on"' : '') + '>' + esc(r[1]) + '</button>'; }).join('') + '</div>';
   h += pager('top');
@@ -179,6 +217,30 @@ window.PSLXdraw = function (ARCH) {
     for (var b = 0; b < btns.length; b++) btns[b].onclick = function () { set(this.getAttribute('data-r')); };
     var m = /[?&]r=([A-Za-z]+)/.exec(location.search);
     if (m) set(m[1]);
+  })();
+
+  // Shows: press a thumbnail to load the YouTube player; press a month card to put that show on the big screen.
+  (function () {
+    var main = document.getElementById('tv-main');
+    if (!main) return;
+    var embed = function (btn) {
+      var id = btn.getAttribute('data-yt');
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      f.title = btn.getAttribute('aria-label') || 'PSLX show';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      btn.parentNode.replaceChild(f, btn);
+    };
+    main.addEventListener('click', function (e) { var b = e.target.closest('.tv-play'); if (b) embed(b); });
+    var cards = document.querySelectorAll('.tv-card[data-i]');
+    for (var c = 0; c < cards.length; c++) cards[c].onclick = function () {
+      var x = shows[+this.getAttribute('data-i')];
+      main.innerHTML = '<div class="tv-screen">' + player(x) + '</div><div class="tv-info"><span class="tv-month">' + esc(monthName(x.month)) + '</span><h3 class="hd">' + esc(showName(x)) + '</h3>' + (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') + '</div>';
+      embed(main.querySelector('.tv-play'));
+      main.scrollIntoView({ block: 'nearest' });
+    };
   })();
 
   // Slideshow: arrows, dots, swipe; moves every 5 seconds until the reader touches it.
