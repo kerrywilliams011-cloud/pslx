@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070d24">
 <title>PSLX · Puget Sound Live Experience</title>
-<meta name="description" content="Live music, independent artists, festivals, venues and creative opportunities across Puget Sound and the Pacific Northwest. Every story names its source.">
+<meta name="description" content="Live music, independent artists, festivals, venues and creative opportunities across Washington State, from Puget Sound to Spokane, Yakima and Portland. Every story names its source.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PSLX · Puget Sound Live Experience">
 <meta property="og:title" content="PSLX · Puget Sound Live Experience">
-<meta property="og:description" content="Live music, independent artists and creative opportunities across Puget Sound and the Pacific Northwest.">
+<meta property="og:description" content="Live music, independent artists and creative opportunities across Washington State, from Puget Sound to Spokane, Yakima and Portland.">
 <link rel="canonical" href="https://kerrywilliams011-cloud.github.io/pslx/">
 <meta property="og:url" content="https://kerrywilliams011-cloud.github.io/pslx/">
 <meta property="og:image" content="https://kerrywilliams011-cloud.github.io/pslx/logo.jpg">
@@ -68,10 +68,12 @@ window.PSLXdraw = function (ARCH) {
     { name: 'Festivals & Events', a: 'fests', sub: 'Mark the calendar', t: 't4' },
     { name: 'Venues & Stages', a: 'venues', sub: 'Rooms we play', t: 't5' },
     { name: 'Creator Opportunities', a: 'opps', sub: 'Grants, calls, resources', t: 't3' },
-    { name: 'Around the Region', a: 'region', sub: 'OR · ID · MT · UT · NorCal', t: 't6' }
+    { name: 'Around Washington', a: 'region', sub: 'Spokane · Yakima · all of WA', t: 't6' }
   ];
-  // Regions: Puget Sound first, then the rest of the Northwest. Each story has "state" (WA, OR, ID, MT, UT, NorCal or Beyond).
-  var REGIONS = [['all', 'All'], ['WA', 'Washington'], ['OR', 'Oregon'], ['ID', 'Idaho'], ['MT', 'Montana'], ['UT', 'Utah'], ['NorCal', 'Northern California']];
+  // Cities (Kerry, Dec 23): Washington cities down to Portland, Oregon. A story's button comes from its "region" city;
+  // any other Washington city goes under "More WA".
+  var REGIONS = [['all', 'All'], ['Seattle', 'Seattle'], ['Tacoma', 'Tacoma'], ['Olympia', 'Olympia'], ['Spokane', 'Spokane'], ['Yakima', 'Yakima'], ['Portland', 'Portland'], ['WA', 'More WA']];
+  var cityOf = function (s) { var c = String(s.region || '').split(',')[0].trim(); for (var i = 1; i < REGIONS.length - 1; i++) if (REGIONS[i][0] === c) return c; return 'WA'; };
 
   var title = function (name) { var p = name.split(' '); return '<em>' + esc(p.shift()) + '</em> ' + esc(p.join(' ')) + bars; };
   var pill = function (s) { return '<span class="pill ' + (/^Reported/.test(s.label) ? 'o' : '') + '">' + esc(s.label) + '</span>'; };
@@ -85,7 +87,7 @@ window.PSLXdraw = function (ARCH) {
     return ' · <span class="ph">Photo: ' + (s.creditUrl ? '<a href="' + esc(s.creditUrl) + '" target="_blank" rel="noopener">' + esc(s.credit) + '</a>' : esc(s.credit)) + '</span>';
   };
   var where = function (s) { return s.region ? '<span class="where">📍 ' + esc(s.region) + '</span>' : ''; };
-  var st = function (s) { return ' data-state="' + esc(s.state || '') + '"'; };
+  var st = function (s) { return ' data-state="' + esc(cityOf(s)) + '"'; };
   var card = function (s) {
     return '<article class="card"' + st(s) + ' id="s-' + esc(s.id) + '">' + photo(s) + where(s) + pill(s) + '<h4>' + esc(s.headline) + '</h4><p>' + esc(s.dek) + '</p><div class="src">Source: ' + src(s) + credit(s) + '</div></article>';
   };
@@ -108,7 +110,7 @@ window.PSLXdraw = function (ARCH) {
   if (tick.length) {
     h += '<div class="ticker"><div class="inner"><b>' + (past ? 'THAT DAY' : 'ON THE WIRE') + '</b>' + tick.map(function (s) { return '<a href="#s-' + esc(s.id) + '">' + esc(s.short || s.headline) + '</a>'; }).join('<span>♪</span>') + '</div></div>';
   }
-  h += '<header class="mast"><div class="crop"><img src="logo.jpg" alt="PSLX · Puget Sound Live Experience"></div><p class="tag"><b>Live music, independent artists and creative opportunities</b> across Puget Sound and the Pacific Northwest.</p></header>';
+  h += '<header class="mast"><div class="crop"><img src="logo.jpg" alt="PSLX · Puget Sound Live Experience"></div><p class="tag"><b>Live music, independent artists and creative opportunities</b> across Washington State, from Puget Sound to Spokane, Yakima and Portland.</p></header>';
   h += '<nav class="nav"><div class="inner">' + (liveOn ? '<a class="hot" href="#live-now">● Live now</a>' : '') + '<a' + (liveOn ? '' : ' class="hot"') + ' href="#shows">▶ Shows</a><a href="#top">Top stories</a>' + SECTIONS.map(function (s) { return '<a href="#' + s.a + '">' + esc(s.name) + '</a>'; }).join('') + '<a href="about.html">About</a></div></nav>';
 
   // Shows (Kerry, Dec 10): the monthly PSLX shows come first, before the stories. Data: shows.js.
@@ -174,7 +176,7 @@ window.PSLXdraw = function (ARCH) {
     }
     h += '</div>';
   } else {
-    h += '<div class="show"><div class="slide"><span class="pill k">Top stories</span><h1 class="hd">The first PSLX edition is being put together.</h1><p>Stories from across Puget Sound and the Northwest will show here, each with its source.</p></div></div>';
+    h += '<div class="show"><div class="slide"><span class="pill k">Top stories</span><h1 class="hd">The first PSLX edition is being put together.</h1><p>Stories from across Washington State and Portland will show here, each with its source.</p></div></div>';
   }
   h += '</div><aside class="top5"><h3 class="hd"><em>The</em> setlist' + bars + '</h3><ol>' + (top5.length ? top5.map(function (s) {
     return '<li><span><a href="#s-' + esc(s.id) + '">' + esc(s.short || s.headline) + '</a><small>' + esc(s.region || s.section) + ' · ' + esc(s.source) + '</small></span></li>';
@@ -203,7 +205,7 @@ window.PSLXdraw = function (ARCH) {
   h += '<div class="inner">' + sectionHtml(SECTIONS[5]) + pager('end') + '</div></main>';
 
   h += '<section class="news"><div class="inner"><div><h2 class="hd"><em>Stay</em> in the mix.</h2><p>The week\'s shows, artists and opportunities in one email.</p></div><span class="soon">Weekly email coming soon</span></div></section>';
-  h += '<footer class="foot"><div class="inner"><div class="logo"><img src="logo.jpg" alt="PSLX logo">Live music, independent artists and creative opportunities across Puget Sound and the Pacific Northwest.' +
+  h += '<footer class="foot"><div class="inner"><div class="logo"><img src="logo.jpg" alt="PSLX logo">Live music, independent artists and creative opportunities across Washington State, from Puget Sound to Spokane, Yakima and Portland.' +
        '<h5 style="margin-top:14px">Follow</h5><a href="https://www.facebook.com/profile.php?id=61586680815667" target="_blank" rel="noopener">Facebook</a></div>' +
        '<div><h5>Sections</h5>' + SECTIONS.map(function (s) { return '<a href="#' + s.a + '">' + esc(s.name) + '</a>'; }).join('<br>') + '</div>' +
        '<div><h5>Our word</h5>Every story names its source.<br>Confirmed means they said it.<br>Reported means an outlet did.<br>If we get it wrong, we fix it.</div>' +
@@ -211,7 +213,7 @@ window.PSLXdraw = function (ARCH) {
 
   document.getElementById('app').innerHTML = h;
 
-  // Region chips: show only stories from one state; "All" shows everything.
+  // City chips: show only stories from one city; "All" shows everything.
   (function () {
     var btns = document.querySelectorAll('.regions button');
     var items = document.querySelectorAll('[data-state]');

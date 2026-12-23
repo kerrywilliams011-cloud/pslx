@@ -2,8 +2,9 @@
 // Same rules as The Cookout Report, its own stories:
 // size: "card" (headline + summary) or "brief" (one-liner).
 // label: "Confirmed" (the venue, artist, festival or agency said it) or "Reported" (a named outlet says so).
-// region: the city shown on the story ("Seattle, WA"). state: WA, OR, ID, MT, UT or NorCal (for the region buttons).
-// section: Live Tonight · The Artists · Festivals & Events · Venues & Stages · Creator Opportunities · Around the Region.
+// region: the city shown on the story ("Seattle, WA"). Coverage: Washington cities down to Portland, OR (Kerry, Dec 23).
+//         The city buttons come from region: Seattle, Tacoma, Olympia, Spokane, Yakima, Portland; other WA cities = "More WA".
+// section: Live Tonight · The Artists · Festivals & Events · Venues & Stages · Creator Opportunities · Around Washington.
 // "slides" = the top-stories slideshow, in order. "top5" = The setlist. "ticker" = the blue line at the top.
 // Photos: 330px Wikimedia Commons files, free to publish, credit and license on the source line.
 //         No free photo of the place itself = a related place (the alt text says what it shows).
@@ -14,7 +15,7 @@ window.PSLX = {
   "updated": "Dec 10, 2026",
   "publisher": "Operated by Kerry Williams Worldwide LLC · Programming from UFamily.org & Krownless Kings · Tacoma, WA",
   "slides": ["stumptown-music-hall-lineup", "tacoma-taip-2027-2028", "yule-melt-apex-everett", "mt-fog-troy-cover", "doug-fir-reopens-feb-2027"],
-  "top5": ["stumptown-music-hall-lineup", "tacoma-taip-2027-2028", "yule-melt-apex-everett", "kexp-best-of-2026-countdown", "red-museum-sacramento-at-risk"],
+  "top5": ["stumptown-music-hall-lineup", "tacoma-taip-2027-2028", "yule-melt-apex-everett", "kexp-best-of-2026-countdown", "doug-fir-reopens-feb-2027"],
   "ticker": ["yule-melt-apex-everett", "tacoma-taip-2027-2028", "kexp-best-of-2026-countdown", "doug-fir-reopens-feb-2027", "stumptown-music-hall-lineup"],
   "stories": [
     {
@@ -100,34 +101,6 @@ window.PSLX = {
       "alt": "Downtown Tacoma skyline seen down Pacific Avenue",
       "credit": "SounderBruce / Wikimedia Commons · CC BY-SA 4.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Downtown_Tacoma_skyline_from_Pacific_Avenue_%26_32nd_Street_(2024).jpg"
-    },
-    {
-      "id": "red-museum-sacramento-at-risk",
-      "section": "Around the Region", "size": "card",
-      "region": "Sacramento, CA", "state": "NorCal",
-      "headline": "Sacramento DIY venue Red Museum needs $100,000 by end of January or will close",
-      "short": "Red Museum fights to stay open",
-      "dek": "The volunteer-run music and art space at 212 15th St. in Alkali Flat has been shut for about six months over permit and code issues, after a $3,000 fine in July for having no entertainment permit. Its team is raising $100,000 for two ADA-compliant bathrooms, a wider fire exit and permits, and says the venue will close for good if the money isn't in by the end of January.",
-      "label": "Reported",
-      "source": "ABridged", "url": "https://www.abridged.org/news/the-red-museum-at-risk-of-closing/", "date": "Dec 4, 2026",
-      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Alkali_Flat_West_Historic_District.JPG/330px-Alkali_Flat_West_Historic_District.JPG",
-      "alt": "Houses in the Alkali Flat West Historic District, Sacramento",
-      "credit": "Shortride / Wikimedia Commons · CC BY-SA 3.0",
-      "creditUrl": "https://commons.wikimedia.org/wiki/File:Alkali_Flat_West_Historic_District.JPG"
-    },
-    {
-      "id": "valley-music-hall-demolition",
-      "section": "Around the Region", "size": "card",
-      "region": "North Salt Lake, UT", "state": "UT",
-      "headline": "Utah's former Valley Music Hall, a 1965 theater-in-the-round, is being torn down",
-      "short": "Utah's Valley Music Hall comes down",
-      "dek": "Demolition of the Bountiful Regional Center, once the roughly 3,000-seat Valley Music Hall off I-15 in North Salt Lake, began Oct. 5, a spokesperson for the Church of Jesus Christ of Latter-day Saints, which owns the building, told the Tribune. It opened with \"Carousel\" on July 19, 1965, later hosted acts including The Monkees, Johnny Cash and Willie Nelson, and the church has not said what will go on the land.",
-      "label": "Reported",
-      "source": "The Salt Lake Tribune", "url": "https://www.sltrib.com/news/2026/12/09/bountifuls-white-dome-concert-hall/", "date": "Dec 9, 2026",
-      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/2015-09-29_11_06_40_View_south_along_Interstate_15_near_milepost_314_approaching_Exit_313_%28Interstate_215_south%29_in_North_Salt_Lake%2C_Utah.jpg/330px-2015-09-29_11_06_40_View_south_along_Interstate_15_near_milepost_314_approaching_Exit_313_%28Interstate_215_south%29_in_North_Salt_Lake%2C_Utah.jpg",
-      "alt": "Interstate 15 running south through North Salt Lake, Utah",
-      "credit": "Famartin / Wikimedia Commons · CC BY-SA 4.0",
-      "creditUrl": "https://commons.wikimedia.org/wiki/File:2015-09-29_11_06_40_View_south_along_Interstate_15_near_milepost_314_approaching_Exit_313_(Interstate_215_south)_in_North_Salt_Lake,_Utah.jpg"
     }
   ]
 };
