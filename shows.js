@@ -5,6 +5,7 @@
 //   title     : the show's name, from Kerry ("" = not given yet; the card shows the label)
 //   youtubeId : the 11-character id from the YouTube link (youtube.com/watch?v=THIS_PART). "" = "Coming soon to YouTube"
 //   desc      : one or two lines about the show, from Kerry ("" = none yet)
+//   reels     : short tall clips from that show (Kerry, 2026-12-22): title, youtubeId, img (cover in reels/). reelsNote = the line above them.
 // channel: the PSLX YouTube channel link once Kerry has built it ("" = "Channel coming soon").
 // live: the PSLX Live player at the very top of the homepage (Kerry, 2026-12-10).
 //   channelId : the channel's ID, starts with UC (from youtube.com/channel/UC...). "" until the channel exists.
@@ -14,10 +15,19 @@
 //   note      : the next live show, from Kerry only, e.g. "Friday, Jan. 9 · 7 p.m." ("" = no line).
 // No invented titles, guests or descriptions: only what Kerry gives us.
 window.PSLX_SHOWS = {
-  "channel": "",
+  "channel": "https://www.youtube.com/@pslx-org",
   "live": { "channelId": "", "on": false, "title": "", "note": "" },
   "shows": [
-    { "month": "2026-01", "label": "Episode · January 2026",   "title": "", "youtubeId": "", "desc": "" },
+    { "month": "2026-01", "label": "Episode · January 2026",   "title": "", "youtubeId": "", "desc": "",
+      "reelsNote": "Clips from the first PSLX show, Saturday, January 24, 2026, at BEATDROP in Lacey, WA.",
+      "reels": [
+        { "title": "The Night", "youtubeId": "4wPc-PhN290", "img": "reels/2026-01-the-night.jpg" },
+        { "title": "ISZA V", "youtubeId": "st0gNdwGEco", "img": "reels/2026-01-isza-v.jpg" },
+        { "title": "Caleb Jermaine", "youtubeId": "Y4CBC2LNb5A", "img": "reels/2026-01-caleb-jermaine.jpg" },
+        { "title": "Britaney Baldwin", "youtubeId": "rheDYrQDwkM", "img": "reels/2026-01-britaney-baldwin.jpg" },
+        { "title": "D Crews", "youtubeId": "-qnXQTL8FKY", "img": "reels/2026-01-d-crews.jpg" },
+        { "title": "Lega'C Jones", "youtubeId": "N_T0OGA-svU", "img": "reels/2026-01-legac-jones.jpg" }
+      ] },
     { "month": "2026-02", "label": "Episode · February 2026",  "title": "", "youtubeId": "", "desc": "" },
     { "month": "2026-03", "label": "Episode · March 2026",     "title": "", "youtubeId": "", "desc": "" },
     { "month": "2026-04", "label": "Episode · April 2026",     "title": "", "youtubeId": "", "desc": "" },
