@@ -12,12 +12,23 @@
 window.PSLX = {
   "status": "PSLX · Puget Sound Live Experience",
   "edition": "Thursday, December 10, 2026",
-  "updated": "Dec 10, 2026",
+  "updated": "Dec 28, 2026",
   "publisher": "Operated by Kerry Williams Worldwide LLC · Programming from UFamily.org & Krownless Kings · Tacoma, WA",
-  "slides": ["stumptown-music-hall-lineup", "tacoma-taip-2027-2028", "yule-melt-apex-everett", "mt-fog-troy-cover", "doug-fir-reopens-feb-2027"],
+  "slides": ["keese-loco-kickback-showcase-2024", "stumptown-music-hall-lineup", "tacoma-taip-2027-2028", "yule-melt-apex-everett", "mt-fog-troy-cover", "doug-fir-reopens-feb-2027"],
   "top5": ["stumptown-music-hall-lineup", "tacoma-taip-2027-2028", "yule-melt-apex-everett", "kexp-best-of-2026-countdown", "doug-fir-reopens-feb-2027"],
   "ticker": ["yule-melt-apex-everett", "tacoma-taip-2027-2028", "kexp-best-of-2026-countdown", "doug-fir-reopens-feb-2027", "stumptown-music-hall-lineup"],
   "stories": [
+    {
+      "id": "keese-loco-kickback-showcase-2024",
+      "section": "The Artists", "size": "card",
+      "region": "Tacoma, WA", "state": "WA",
+      "headline": "Watch: KEESE LOCO live at the Kickback Showcase 2024 in Tacoma",
+      "short": "KEESE LOCO live in Tacoma",
+      "dek": "PSLX exclusive live footage: KEESE LOCO on stage at the Kickback Showcase 2024 in Tacoma, WA, on Friday, June 21, 2024. Watch the full set on the PSLX YouTube channel, or the vertical cut on PSLX Shorts.",
+      "label": "Confirmed",
+      "source": "PSLX", "url": "https://youtu.be/lq6Hlo34U58", "date": "Dec 28, 2026",
+      "img": "https://i.ytimg.com/vi/lq6Hlo34U58/hqdefault.jpg", "alt": "KEESE LOCO live at the Kickback Showcase 2024 (PSLX video still)"
+    },
     {
       "id": "kexp-best-of-2026-countdown",
       "section": "Live Tonight", "size": "card",

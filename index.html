@@ -146,6 +146,13 @@ window.PSLXdraw = function (ARCH) {
     }).join('') + '</div>';
     // Reels (Kerry, Dec 22): short clips from a show. shows.js > reels; each plays here when pressed.
     shows.forEach(function (x) {
+      // Artist sets (Kerry, Dec 28): one widescreen video per artist. shows.js > sets.
+      var st = (x.sets || []).filter(function (r) { return r && ytOk(r.youtubeId); });
+      if (st.length) {
+        h += '<div class="reels sets"><h3 class="hd">Artist sets · ' + esc(showName(x)) + '</h3>' + (x.setsNote ? '<p>' + esc(x.setsNote) + '</p>' : '') + '<div class="reel-row" role="list">' + st.map(function (r) {
+          return '<div class="reel" role="listitem"><div class="reel-screen"><button type="button" class="tv-play" data-yt="' + esc(r.youtubeId) + '" aria-label="Play set: ' + esc(r.title) + '"><img src="https://i.ytimg.com/vi/' + esc(r.youtubeId) + '/hqdefault.jpg" alt="" loading="lazy"><span class="tv-btn" aria-hidden="true">▶</span></button></div><b>' + esc(r.title) + '</b></div>';
+        }).join('') + '</div></div>';
+      }
       var rl = (x.reels || []).filter(function (r) { return r && ytOk(r.youtubeId); });
       if (!rl.length) return;
       h += '<div class="reels"><h3 class="hd">Reels · ' + esc(monthName(x.month)) + '</h3>' + (x.reelsNote ? '<p>' + esc(x.reelsNote) + '</p>' : '') + '<div class="reel-row" role="list">' + rl.map(function (r) {

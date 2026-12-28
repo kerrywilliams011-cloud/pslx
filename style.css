@@ -242,3 +242,7 @@ main { padding-bottom: 40px; }
   .mast .tag { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .track { transition: none; } html { scroll-behavior: auto; } }
+/* Artist sets (Dec 28): widescreen tiles in the reel row */
+.sets .reel { flex: 0 0 320px; }
+.sets .reel-screen { aspect-ratio: 16 / 9; }
+.sets .reel .tv-btn { top: 50%; }
