@@ -37,6 +37,23 @@ window.PSLX_SHOWS = {
     { "month": "2026-08", "label": "Episode · August 2026",    "title": "", "youtubeId": "", "desc": "" },
     { "month": "2026-09", "label": "Episode · September 2026", "title": "", "youtubeId": "", "desc": "" },
     { "month": "2026-10", "label": "Episode · October 2026",   "title": "", "youtubeId": "", "desc": "" },
-    { "month": "2026-11", "label": "Episode · November 2026",  "title": "", "youtubeId": "", "desc": "" }
+    { "month": "2026-11", "label": "Episode · November 2026",  "title": "", "youtubeId": "", "desc": "" },
+    { "month": "2026-12", "label": "Episode · December 2026",  "title": "The Next Gen", "youtubeId": "7FZzAFG7bAI",
+      "desc": "The Next Gen at Edison Live First Friday, Friday, Dec. 4, 2026. A Krownless Kings program on PSLX.",
+      "setsNote": "Every artist's full set from The Next Gen, Dec. 4, 2026.",
+      "sets": [
+        { "title": "B.A. Chimp & BH", "youtubeId": "NWIGl0xUv5M" },
+        { "title": "Dolo", "youtubeId": "j8nP1NxZP4E" },
+        { "title": "Chi and P", "youtubeId": "DRsRCAStbN8" },
+        { "title": "Hollow Squeeze", "youtubeId": "bFYF3zdmOvc" },
+        { "title": "T.G. Dubb & Leek", "youtubeId": "BQqHzcMrjGY" },
+        { "title": "Yucka Man", "youtubeId": "yBO7x1yM91k" }
+      ],
+      "reelsNote": "Clips from The Next Gen, Dec. 4, 2026.",
+      "reels": [
+        { "title": "The Whole Night", "youtubeId": "tIKj7nCOQAU", "img": "reels/2026-12-next-gen-the-whole-night.jpg" },
+        { "title": "The First Three Acts", "youtubeId": "9tQPctG4y6s", "img": "reels/2026-12-next-gen-first-three.jpg" },
+        { "title": "The Last Three Acts", "youtubeId": "TID5_SEU0MY", "img": "reels/2026-12-next-gen-last-three.jpg" }
+      ] }
   ]
 };
